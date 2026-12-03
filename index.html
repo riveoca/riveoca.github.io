@@ -21,14 +21,17 @@
 <link rel="alternate" hreflang="es" href="https://riveoca.github.io/">
 <link rel="alternate" hreflang="en" href="https://riveoca.github.io/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://riveoca.github.io/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-cond-700.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   try { var t = localStorage.getItem("tema"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   document.documentElement.classList.add("js");
 </script>
 <style>
+  /* IBM Plex (licencia SIL OFL 1.1, ver fonts/OFL.txt), alojada en el propio sitio */
+  @font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/plex-sans.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plex-cond-600.woff2) format("woff2"); }
+  @font-face { font-family: "IBM Plex Sans Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/plex-cond-700.woff2) format("woff2"); }
   :root {
     --paper: #FFFFFF;
     --surface: #F1F2EF;
@@ -370,7 +373,7 @@
           <p>De la mecatrónica me quedó la costumbre de medir antes de opinar. Me comunico con claridad con equipos técnicos y no técnicos, y aprendo rápido herramientas nuevas.</p>
         </div>
         <figure>
-          <img src="img/iker-600.webp" srcset="img/iker-300.webp 300w, img/iker-600.webp 600w" sizes="13rem" width="600" height="750" alt="Foto de Iker Santiago Rivera Ocampo" loading="lazy" decoding="async">
+          <img src="img/iker-600.webp" srcset="img/iker-300.webp 300w, img/iker-400.webp 400w, img/iker-600.webp 600w" sizes="(max-width: 760px) 12rem, 13rem" width="600" height="750" alt="Foto de Iker Santiago Rivera Ocampo" loading="lazy" decoding="async">
         </figure>
       </div>
     </div>
@@ -590,7 +593,7 @@
     });
     STEPS.forEach(function (s, i) {
       var b = BOX[i], txt = s[LANG] || s.es;
-      h += '<g class="node" role="button" tabindex="0" data-i="' + i + '" aria-pressed="' + (i === current) + '" aria-label="' + esc((i + 1) + ". " + txt[0]) + '">' +
+      h += '<g class="node" role="button" tabindex="0" data-i="' + i + '" aria-pressed="' + (i === current) + '">' +
         '<rect x="' + b.x + '" y="' + b.y + '" width="150" height="64" rx="4"/>' +
         '<text class="n-title" x="' + (b.x + 14) + '" y="' + (b.y + (compact ? 41 : 28)) + '">' + (i + 1) + ". " + esc(txt[0]) + '</text>' +
         (compact ? '' : '<text class="n-sub" x="' + (b.x + 14) + '" y="' + (b.y + 49) + '">' + esc(txt[1]) + '</text>') + '</g>';
