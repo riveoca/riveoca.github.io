@@ -6,7 +6,7 @@ Personal portfolio of Iker Santiago Rivera Ocampo, Mechatronics Engineering stud
 
 **🌐 [riveoca.github.io](https://riveoca.github.io)**
 
-![Portfolio home page](img/captura-portafolio.png)
+![Portfolio home page: the "How I work" loop shows the projects for each step](img/demo-en.gif)
 
 ## What it includes
 
@@ -32,6 +32,12 @@ python3 -m http.server 8000
 ```
 
 Then open `http://localhost:8000`.
+
+### In GitHub Codespaces
+
+Open it in the browser with nothing to install; the site is served on port 8000:
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/riveoca/riveoca.github.io?quickstart=1)
 
 ## License
 

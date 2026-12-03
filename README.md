@@ -6,7 +6,7 @@ Portafolio personal de Iker Santiago Rivera Ocampo, estudiante de Ingeniería Me
 
 **🌐 [riveoca.github.io](https://riveoca.github.io)**
 
-![Portada del portafolio](img/captura-portafolio.png)
+![Portada del portafolio: el lazo «Cómo trabajo» muestra los proyectos de cada paso](img/demo.gif)
 
 ## Qué incluye
 
@@ -32,6 +32,12 @@ python3 -m http.server 8000
 ```
 
 Y abrir `http://localhost:8000`.
+
+### En GitHub Codespaces
+
+Ábrelo en el navegador sin instalar nada; el sitio queda servido en el puerto 8000:
+
+[![Abrir en GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/riveoca/riveoca.github.io?quickstart=1)
 
 ## Licencia
 
