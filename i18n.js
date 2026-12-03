@@ -21,7 +21,7 @@ const EN = {
     "I study Mechatronics Engineering and build software in Bogotá. I make web applications, APIs and Python tools, and I like it when code ends up moving something in the physical world.",
   "Busco práctica, trabajo o proyectos en desarrollo de software.": "Looking for an internship, a job or projects in software development.",
   "Escribirme": "Email me",
-  "Descargar CV": "Download CV (Spanish)",
+  "Descargar CV": "Download CV",
   "Ver GitHub": "See GitHub",
   "Cómo trabajo": "How I work",
   "Lo que construyo sigue el mismo lazo que un sistema de control. Toca un paso para ver en qué proyectos lo apliqué.":
@@ -98,7 +98,7 @@ const EN = {
     "If you have an internship, a job or a software or automation project, email me.",
   "Copiar correo": "Copy email",
   "Correo copiado": "Email copied",
-  "CV en PDF": "CV in PDF (Spanish)",
+  "CV en PDF": "CV in PDF",
   "visitas": "visits",
   "Hecho a mano con HTML, CSS y JavaScript.": "Handmade with HTML, CSS and JavaScript.",
 };

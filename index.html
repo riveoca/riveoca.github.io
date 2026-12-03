@@ -276,6 +276,7 @@
   .contact .others svg { width: 18px; height: 18px; }
 
   footer { padding: 2rem 0 2.6rem; color: var(--muted); font-size: .92rem; }
+  .visits { opacity: .55; font-size: .85em; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; }
 
   /* ---------- Pantallas medianas y móviles ---------- */
@@ -486,19 +487,20 @@
 <footer class="dark">
   <div class="wrap">
     <span>© <span id="year">2026</span> Iker Santiago Rivera Ocampo</span>
-    <span id="visits" hidden><span id="visits-n">0</span> <span>visitas</span></span>
+    <span id="visits" class="visits" hidden title="Solo lo ves tú"><span id="visits-n">0</span> <span>visitas</span></span>
     <span>Hecho a mano con HTML, CSS y JavaScript.</span>
   </div>
 </footer>
 
-<script src="config.js?v=20261127"></script>
-<script src="i18n.js?v=20261127"></script>
+<script src="config.js?v=20261203"></script>
+<script src="i18n.js?v=20261203"></script>
 <script>
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---------- CV: si config.js tiene un enlace de Google Drive, se usa ese ----------
-  (function cvLink() {
-    var url = typeof CV_URL !== "undefined" ? String(CV_URL || "").trim() : "";
+  function cvLink() {
+    var en = LANG === "en" && typeof CV_URL_EN !== "undefined" && String(CV_URL_EN || "").trim();
+    var url = en || (typeof CV_URL !== "undefined" ? String(CV_URL || "").trim() : "");
     if (!url) return;
     var doc = url.match(/docs\.google\.com\/document\/d\/([\w-]+)/);
     var file = url.match(/\/file\/d\/([\w-]+)/) || url.match(/[?&]id=([\w-]+)/);
@@ -507,7 +509,7 @@
     document.querySelectorAll("[data-cv]").forEach(function (a) {
       a.href = url; a.removeAttribute("download"); a.target = "_blank"; a.rel = "noopener";
     });
-  })();
+  }
 
   // ---------- Idioma (español por defecto; inglés con el botón EN o con ?lang=en) ----------
   var LANG = (function () {
@@ -549,6 +551,7 @@
     document.title = t(TITLE_ES);
     META_DESC.setAttribute("content", t(DESC_ES));
     document.getElementById("copy").textContent = t("Copiar correo");
+    cvLink();
     var btn = document.getElementById("lang");
     btn.textContent = LANG === "en" ? "ES" : "EN";
     btn.setAttribute("lang", LANG === "en" ? "es" : "en");
@@ -673,14 +676,26 @@
   });
 
   // ---------- Contador de visitas (GoatCounter) ----------
+  // Abrir la página con #yo marca este navegador como tuyo: tus visitas no se cuentan
+  // y solo aquí aparece el número de visitantes en el pie. Abrirla otra vez con #yo lo desactiva.
   (function counter() {
     if (typeof GOATCOUNTER === "undefined" || !GOATCOUNTER) return;
+    window.addEventListener("hashchange", function () { if (location.hash === "#yo") location.reload(); });
+    var owner = false;
+    try {
+      if (location.hash === "#yo") {
+        owner = localStorage.getItem("propietario") !== "1";
+        if (owner) { localStorage.setItem("propietario", "1"); localStorage.setItem("skipgc", "t"); }
+        else { localStorage.removeItem("propietario"); localStorage.removeItem("skipgc"); }
+        if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      } else owner = localStorage.getItem("propietario") === "1";
+    } catch (e) {}
     var base = "https://" + GOATCOUNTER + ".goatcounter.com";
     var sc = document.createElement("script");
     sc.async = true; sc.src = "https://gc.zgo.at/count.js";
     sc.setAttribute("data-goatcounter", base + "/count");
     document.body.appendChild(sc);
-    if (!window.fetch) return;
+    if (!owner || !window.fetch) return;
     fetch(base + "/counter/TOTAL.json")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {

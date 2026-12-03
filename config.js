@@ -4,6 +4,8 @@
 // Sirve un PDF subido a Drive o un documento de Google Docs (este último se descarga como PDF ya actualizado).
 // Si lo dejas vacío, se usa el archivo CV_Iker_Rivera.pdf del repositorio.
 const CV_URL = "https://docs.google.com/document/d/1eE8g6vDCdR7_pvfHdOBdDVuwk4oe_9WVJvGZGj9wXfw/edit?usp=sharing";
+// Versión en inglés del CV (se usa cuando la página está en inglés). Si se deja vacío, se usa la de español.
+const CV_URL_EN = "https://docs.google.com/document/d/1FsvtrrNOMGX00Od9PWTyOtlrvhtwiqOV1M4jty0qmus/edit?usp=sharing";
 
 // Proyectos, en el orden en que aparecen.
 // - id: identificador corto; el lazo de la portada enlaza a #p-<id>.
