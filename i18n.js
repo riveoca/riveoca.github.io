@@ -99,6 +99,6 @@ const EN = {
   "Copiar correo": "Copy email",
   "Correo copiado": "Email copied",
   "CV en PDF": "CV in PDF",
-  "visitas": "visits",
+  "ciclos completados": "cycles completed",
   "Hecho a mano con HTML, CSS y JavaScript.": "Handmade with HTML, CSS and JavaScript.",
 };
