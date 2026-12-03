@@ -708,14 +708,14 @@
   // ---------- Contador de visitas (GoatCounter) ----------
   // Las visitas se muestran disfrazadas como "ciclos completados" en el centro del lazo.
   // Abrir la página con #yo marca este navegador como tuyo: tus visitas no se cuentan.
-  // Abrirla otra vez con #yo lo desactiva.
+  // Con #no-yo se quita la marca.
   (function counter() {
     if (typeof GOATCOUNTER === "undefined" || !GOATCOUNTER) return;
-    window.addEventListener("hashchange", function () { if (location.hash === "#yo") location.reload(); });
+    window.addEventListener("hashchange", function () { if (location.hash === "#yo" || location.hash === "#no-yo") location.reload(); });
     var owner = false;
     try {
-      if (location.hash === "#yo") {
-        owner = localStorage.getItem("propietario") !== "1";
+      if (location.hash === "#yo" || location.hash === "#no-yo") {
+        owner = location.hash === "#yo";
         if (owner) { localStorage.setItem("propietario", "1"); localStorage.setItem("skipgc", "t"); }
         else { localStorage.removeItem("propietario"); localStorage.removeItem("skipgc"); }
         if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
